@@ -60,7 +60,7 @@ const isActive = (href: string) => {
                   class:list={[
                     'font-sans text-[0.95rem] leading-none no-underline transition-opacity duration-fast hover:opacity-70 focus-visible:outline-white',
                     isActive(item.href)
-                      ? 'font-bold underline decoration-2 underline-offset-8'
+                      ? 'font-bold'
                       : 'font-normal',
                   ]}
                 >
@@ -131,7 +131,7 @@ const isActive = (href: string) => {
               aria-current={isActive(item.href) ? 'page' : undefined}
               class:list={[
                 'block font-sans text-body no-underline px-2 py-2 transition-opacity duration-fast hover:opacity-70 focus-visible:outline-white',
-                isActive(item.href) ? 'font-bold underline decoration-2 underline-offset-4' : 'font-normal',
+                isActive(item.href) ? 'font-bold' : 'font-normal',
               ]}
             >
               {item.label}
