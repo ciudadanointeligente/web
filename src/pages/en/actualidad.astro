@@ -12,15 +12,15 @@ const translatePath = useTranslatedPath('en');
 
 const posts = await getCollection('postsEn');
 
-const tematicas = [
-  'Democracia ambiental',
-  'Participación ciudadana',
-  'Articulación e incidencia',
-  'Transparencia y rendición de cuentas',
-  'Gobiernos locales',
-  'Innovación y tecnología cívica',
-  'Educación y Garantías democráticas',
-];
+const tematicas: Record<string, string> = {
+  'Democracia ambiental': 'Environmental democracy',
+  'Participación ciudadana': 'Citizen participation',
+  'Articulación e incidencia': 'Advocacy and articulation',
+  'Transparencia y rendición de cuentas': 'Transparency and accountability',
+  'Gobiernos locales': 'Local governments',
+  'Innovación y tecnología cívica': 'Civic innovation and technology',
+  'Educación y Garantías democráticas': 'Education and democratic guarantees',
+};
 
 const noticias = posts
 .map((post) => ({
@@ -30,6 +30,7 @@ const noticias = posts
   image: post.data.imagepost,
   date: post.data.date,
   tipo: post.data.tipo,
+  tipoLabel: post.data.tipo === 'Publicación' ? 'Publication' : 'News',
   tematica: post.data.tematica,
   href: `/en/posts/${post.id.replace(/\.mdoc$/, '')}`,
   external: false,
@@ -107,8 +108,8 @@ const noticias = posts
           <span class="text-text-primary text-xl font-bold font-['Work_Sans']">{t('common.filterBy')}</span>
           <select x-model="filtro" class="font-sans text-body bg-lime-300 text-black border border-black/10 rounded-md px-4 py-2 cursor-pointer">
             <option value="">{t('common.topic')}</option>
-            {tematicas.map((tematica) => (
-            <option value={tematica}>{tematica}</option>
+            {Object.entries(tematicas).map(([value, label]) => (
+            <option value={value}>{label}</option>
             ))}
           </select>
         </div>
@@ -143,7 +144,7 @@ const noticias = posts
             <div class="p-5 flex flex-col grow">
               <div class="mb-5">
                 <span class="inline font-sans text-sm font-medium uppercase tracking-wider text-text-primary bg-sky-300 px-2 py-0.5">
-                  {item.tipo}
+                  {item.tipoLabel}
                 </span>
               </div>
               <h3 class="font-sans font-bold text-[20px] text-text-primary leading-tight uppercase mb-3 grow">
@@ -153,7 +154,7 @@ const noticias = posts
               <div class="flex flex-wrap gap-1.5 mb-4">
                 {item.tematica.map((t) => (
                 <span class="inline-block font-sans text-caption font-semibold uppercase tracking-wide text-primary bg-primary/10 rounded-pill px-2.5 py-0.5">
-                  {t}
+                  {tematicas[t] ?? t}
                 </span>
                 ))}
               </div>
