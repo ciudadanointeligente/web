@@ -1,0 +1,53 @@
+---
+import NewsCard from './NewsCard.astro';
+
+interface NewsItem {
+  title: string;
+  image?: string;
+  badge: string;
+  href: string;
+}
+
+interface Props {
+  kicker: string;
+  title: string;
+  ctaLabel: string;
+  ctaHref: string;
+  readMoreLabel: string;
+  posts: NewsItem[];
+}
+
+const { kicker, title, ctaLabel, ctaHref, readMoreLabel, posts } = Astro.props;
+---
+
+<section id="actualidad" class="bg-primary py-16 text-text-inverse md:py-24">
+  <div class="mx-auto max-w-[1280px] px-6">
+    <p class="text-center font-sans text-[0.8rem] font-medium uppercase tracking-[0.18em] md:text-[0.95rem]">
+      {kicker}
+    </p>
+    <h2 class="mt-2 text-center font-sans text-[1.9rem] font-extrabold uppercase leading-tight tracking-wide md:text-[2.6rem]">
+      {title}
+    </h2>
+    <div class="mt-5 text-center">
+      <a
+        href={ctaHref}
+        class="inline-flex items-center justify-center rounded-full bg-neutral-white px-6 py-2 font-sans text-[0.75rem] font-bold uppercase tracking-[0.08em] text-primary no-underline transition-colors duration-fast hover:bg-accent-green focus-visible:outline-white"
+      >
+        {ctaLabel}
+      </a>
+    </div>
+
+    <div
+      class:list={[
+        'mt-10 grid grid-cols-1 items-stretch gap-6 md:mt-14',
+        posts.length === 1 && 'mx-auto max-w-[420px]',
+        posts.length === 2 && 'mx-auto max-w-[860px] md:grid-cols-2',
+        posts.length !== 1 && posts.length !== 2 && 'md:grid-cols-2 lg:grid-cols-3',
+      ]}
+    >
+      {posts.map((post) => (
+        <NewsCard {...post} readMoreLabel={readMoreLabel} />
+      ))}
+    </div>
+  </div>
+</section>

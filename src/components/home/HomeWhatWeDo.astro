@@ -1,0 +1,41 @@
+---
+interface Props {
+  heading: string;
+  description: string;
+  items: string[];
+  ctaLabel: string;
+  ctaHref: string;
+}
+
+const { heading, description, items, ctaLabel, ctaHref } = Astro.props;
+
+const pill =
+  'inline-flex items-center justify-center rounded-full bg-neutral-white px-8 py-3 font-sans text-[0.8rem] font-bold uppercase tracking-[0.08em] text-primary no-underline transition-colors duration-fast hover:bg-accent-green focus-visible:outline-white';
+---
+
+<section id="que-hacemos" class="bg-primary text-text-inverse">
+  <div class="mx-auto max-w-[1280px] px-6 py-16 md:py-20 lg:py-24">
+    <div class="grid items-start gap-14 md:grid-cols-[1.05fr_0.95fr] md:gap-16 lg:gap-24">
+      <div>
+        <h2 class="font-sans text-[2.7rem] font-black uppercase leading-[0.88] tracking-tight md:text-[3.7rem] lg:text-[4.6rem]">
+          {heading}
+        </h2>
+        <p class="mt-8 max-w-[530px] font-sans text-[1.15rem] font-bold leading-[1.45] md:text-[1.3rem] lg:text-[1.45rem]">
+          {description}
+        </p>
+        <a href={ctaHref} class={`${pill} mt-8 px-10 py-4 text-[0.85rem]`}>
+          {ctaLabel}
+        </a>
+      </div>
+
+      <ul class="list-none space-y-5 p-0 md:space-y-6 lg:pl-16">
+        {items.map((item) => (
+          <li class="flex items-start gap-4 font-sans text-[1.3rem] leading-[1.2] md:text-[1.5rem] lg:text-[1.75rem]">
+            <span aria-hidden="true" class="mt-[0.1em] font-bold">&gt;</span>
+            <span>{item}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</section>

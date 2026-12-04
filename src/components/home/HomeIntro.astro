@@ -1,0 +1,32 @@
+---
+interface Props {
+  p1: string;
+  p2: string;
+}
+
+const { p1, p2 } = Astro.props;
+---
+
+<section class="relative overflow-hidden bg-bg-default py-20 text-text-primary md:py-28 lg:py-32">
+  <img
+    src="/img/cable_home.png"
+    alt=""
+    aria-hidden="true"
+    class="pointer-events-none absolute right-0 top-0 w-[52%] max-w-[400px] md:right-[-1rem] md:max-w-[462px]"
+  />
+  <img
+    src="/img/decor/estrella.svg"
+    alt=""
+    aria-hidden="true"
+    class="pointer-events-none absolute left-[-4.5rem] top-[54%] hidden w-40 sm:block md:w-52 lg:w-60"
+  />
+
+  <div class="relative z-10 mx-auto max-w-[1280px] px-6">
+    <p class="max-w-[820px] font-sans text-[1.2rem] leading-[1.4] text-primary sm:text-[1.4rem] md:text-[1.7rem] lg:text-[1.9rem]">
+      <Fragment set:html={p1} />
+    </p>
+    <p class="mt-14 max-w-[940px] font-sans text-[1.1rem] leading-[1.45] text-primary sm:text-[1.3rem] md:ml-[22%] md:mt-20 md:text-[1.55rem] lg:text-[1.85rem]">
+      <Fragment set:html={p2} />
+    </p>
+  </div>
+</section>

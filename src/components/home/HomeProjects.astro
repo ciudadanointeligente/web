@@ -1,0 +1,41 @@
+---
+import ProjectCard from './ProjectCard.astro';
+
+interface ProjectItem {
+  nombre: string;
+  imagen?: string;
+  descripcion: string;
+  href: string;
+}
+
+interface Props {
+  title: string;
+  ctaLabel: string;
+  ctaHref: string;
+  projects: ProjectItem[];
+}
+
+const { title, ctaLabel, ctaHref, projects } = Astro.props;
+---
+
+<section id="proyectos" class="bg-bg-default py-16 md:py-24">
+  <div class="mx-auto max-w-[1280px] px-6">
+    <h2 class="text-center font-sans text-[1.9rem] font-extrabold uppercase leading-tight tracking-wide text-primary md:text-[2.6rem]">
+      {title}
+    </h2>
+    <div class="mt-5 text-center">
+      <a
+        href={ctaHref}
+        class="inline-flex items-center justify-center rounded-full bg-primary px-6 py-2 font-sans text-[0.75rem] font-bold uppercase tracking-[0.08em] text-text-inverse no-underline transition-colors duration-fast hover:bg-accent-magenta focus-visible:outline-primary"
+      >
+        {ctaLabel}
+      </a>
+    </div>
+
+    <div class="mt-10 grid items-stretch gap-6 md:mt-14 md:grid-cols-2 lg:grid-cols-3">
+      {projects.map((project) => (
+        <ProjectCard {...project} />
+      ))}
+    </div>
+  </div>
+</section>

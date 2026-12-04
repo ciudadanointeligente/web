@@ -6,7 +6,6 @@ import Newsletter from '../components/Newsletter.astro';
 import PageHero from '../components/PageHero.astro';
 import { getCollection } from 'astro:content';
 
-const posts = await getCollection('posts');
 const publicaciones = await getCollection('publicaciones');
 
 const tematicas = [
@@ -16,27 +15,8 @@ const tematicas = [
   'Transparencia y rendición de cuentas',
   'Gobiernos locales',
   'Innovación y tecnología cívica',
-  'Educación y garantías democráticas',
+  'Educación y Garantías democráticas',
 ];
-
-const noticias = posts
-.map((post) => ({
-  id: post.id.replace(/\.mdoc$/, ''),
-  title: post.data.title,
-  subtitle: post.data.subtitle,
-  image: post.data.imagepost,
-  date: post.data.date,
-  tipo: post.data.tipo,
-  tematica: post.data.tematica,
-  href: `/posts/${post.id.replace(/\.mdoc$/, '')}`,
-  external: false,
-}))
-.sort((a, b) => {
-  if (!a.date && !b.date) return 0;
-  if (!a.date) return 1;
-  if (!b.date) return -1;
-  return b.date.getTime() - a.date.getTime();
-});
 
 const publicacionesItems = publicaciones
   .map((pub) => ({
@@ -44,7 +24,6 @@ const publicacionesItems = publicaciones
     title: pub.data.nombre,
     subtitle: pub.data.descripcion,
     image: pub.data.imagen,
-    date: undefined,
     tipo: pub.data.tipo,
     tematica: pub.data.tematica,
     order: pub.data.order,
@@ -56,151 +35,21 @@ const publicacionesItems = publicaciones
 ---
 
 <Layout
-  title="Novedades | Ciudadanía Inteligente"
-  description="Conoce nuestras investigaciones, manuales, columnas y boletines."
+  title="Publicaciones | Ciudadanía Inteligente"
+  description="Explora nuestras investigaciones, manuales, guías y publicaciones sobre democracia, participación y derechos."
 >
   <div class="bg-primary">
     <Navbar />
   </div>
   <main>
     <PageHero
-      title="Novedades"
-      description={`<span class="font-['Work_Sans'] text-white text-2xl font-bold">Conoce nuestras investigaciones, manuales, columnas y boletines</span><span class="font-['Work_Sans'] text-lime-300 text-2xl font-medium"> que analizan y proponen caminos para una democracia más participativa, justa y sostenible.</span>`}
+      title="Publicaciones"
+      description={`<span class="font-['Work_Sans'] text-white text-2xl font-bold">Explora nuestras investigaciones, manuales y guías</span><span class="font-['Work_Sans'] text-lime-300 text-2xl font-medium"> que analizan y proponen caminos para una democracia más participativa, justa y sostenible.</span>`}
       breadcrumb={[
         { label: 'Inicio', href: '/' },
-        { label: 'Novedades' },
+        { label: 'Publicaciones' },
       ]}
     />
-
-    <!-- Noticias Section -->
-    <section
-      id="news-section"
-      class="relative py-16 md:py-20"
-      x-data="{
-        filtro: '',
-        visible: 9,
-        allCards: [],
-        visibleIndices: new Set(),
-        normalize(s) { return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''); },
-        matches(card) {
-          if (!this.filtro) return true;
-          const filter = this.normalize(this.filtro);
-          const tematicas = (card.dataset.tematica || '').split(',').map(t => this.normalize(t));
-          return tematicas.includes(filter);
-        },
-        init() {
-          this.allCards = Array.from(this.$refs.grid.querySelectorAll('[data-news-index]'));
-          this.updateVisible();
-          this.$watch('filtro', () => { this.visible = 9; this.updateVisible(); });
-          this.$watch('visible', () => this.updateVisible());
-        },
-        updateVisible() {
-          this.visibleIndices = new Set(
-            this.allCards
-              .filter(c => this.matches(c))
-              .slice(0, this.visible)
-              .map(c => parseInt(c.dataset.newsIndex))
-          );
-        },
-        isVisible(card) { return this.visibleIndices.has(parseInt(card.dataset.newsIndex)); },
-        loadMore() { this.visible += 9; },
-        hasMore() {
-          return this.allCards.filter(c => this.matches(c)).length > this.visible;
-        }
-      }"
-      x-init="init()"
-    >
-      <div class="max-w-300 mx-auto px-6 relative">
-        <h2 class="font-sans font-extrabold text-h2 text-text-primary uppercase tracking-wide text-center mb-2 md:mb-8">
-          Noticias
-        </h2>
-
-        <!-- Filters -->
-        <div class="flex flex-wrap items-center justify-center gap-4 mb-10 md:mb-16">
-          <span class="text-text-primary text-xl font-bold font-['Work_Sans']">Filtrar por:</span>
-          <select x-model="filtro" class="font-sans text-body bg-lime-100 text-black border border-black/10 rounded-md px-4 py-2 cursor-pointer">
-            <option value="">Temática</option>
-            {tematicas.map((tematica) => (
-            <option value={tematica}>{tematica}</option>
-            ))}
-          </select>
-        </div>
-
-        <!-- News Grid -->
-        <div x-ref="grid" class="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
-          {noticias.map((item, index) => (
-          <article
-            class="news-card bg-bg-gray rounded-lg overflow-hidden flex flex-col"
-            data-tematica={item.tematica?.join(',') || ''}
-            data-news-index={index}
-            x-show="isVisible($el)"
-            x-transition:enter="transition ease-out duration-300"
-            x-transition:enter-start="opacity-0 translate-y-4"
-            x-transition:enter-end="opacity-100 translate-y-0"
-            x-transition:leave="transition ease-in duration-200"
-            x-transition:leave-start="opacity-100 translate-y-0"
-            x-transition:leave-end="opacity-0 translate-y-4"
-          >
-            <a href={item.href} class="block aspect-4/3 bg-neutral-dark relative overflow-hidden">
-              {item.image ? (
-              <img
-                src={item.image}
-                alt={item.title}
-                class="w-full h-full object-cover"
-                loading="lazy"
-              />
-              ) : (
-              <span class="absolute inset-0 flex items-center justify-center text-text-inverse/30 text-sm">Imagen</span>
-              )}
-            </a>
-            <div class="p-5 flex flex-col grow">
-              <div class="mb-5">
-                <span class="inline font-sans text-sm font-medium uppercase tracking-wider text-text-primary bg-sky-300 px-2 py-0.5">
-                  {item.tipo}
-                </span>
-              </div>
-              <h3 class="font-sans font-normal text-[20px] text-text-primary leading-tight mb-3 grow">
-                {item.title}
-              </h3>
-              {item.tematica && item.tematica.length > 0 && (
-              <div class="text-left flex flex-wrap gap-1.5 mb-4 content-baseline">
-                {item.tematica.map((t) => (
-                <span class="inline-block font-sans text-caption font-medium uppercase tracking-wide text-primary/60 bg-primary/10 rounded-md px-2.5 py-0.5">
-                  {t}
-                </span>
-                ))}
-              </div>
-              )}
-              <a href={item.href} class="font-sans text-base font-normal text-fuchsia-600 underline">
-                Leer artículo
-              </a>
-            </div>
-          </article>
-          ))}
-        </div>
-
-        <!-- Load More -->
-        <div class="flex justify-center mt-10 md:mt-16">
-          <button
-            type="button"
-            x-show="hasMore()"
-            @click="loadMore()"
-            x-transition:enter="transition ease-out duration-200"
-            x-transition:enter-start="opacity-0"
-            x-transition:enter-end="opacity-100"
-            x-transition:leave="transition ease-in duration-150"
-            x-transition:leave-start="opacity-100"
-            x-transition:leave-end="opacity-0"
-            class="inline-flex items-center gap-2 font-sans font-bold text-body bg-primary text-text-inverse px-6 py-3 rounded-md shadow-sm hover:bg-accent-magenta transition-colors duration-fast cursor-pointer"
-          >
-            Ver más
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
-            </svg>
-          </button>
-        </div>
-      </div>
-    </section>
 
     <!-- Publicaciones Section -->
     <section
@@ -304,7 +153,7 @@ const publicacionesItems = publicaciones
               target="_blank"
               rel="noopener noreferrer"
               class="absolute bottom-4 left-4 right-4 flex items-center justify-between p-3 font-['Work_Sans'] text-sm md:text-body text-accent-magenta border border-accent-magenta rounded-md shadow-sm transition-colors duration-fast hover:bg-primary hover:text-text-inverse hover:border-primary"
-              aria-label="Descargar publicación"
+              aria-label={`Descargar publicación: ${item.title}`}
             >
               <span>DESCARGAR PDF</span>
               <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
@@ -339,20 +188,14 @@ const publicacionesItems = publicaciones
     </section>
 
     <!-- Newsletter -->
-    <Newsletter decorated />
+    <Newsletter />
   </main>
 
   <Footer />
 </Layout>
 
 <style is:global>
-.news-card, .pub-card {
+.pub-card {
   transition: opacity 250ms ease, transform 250ms ease;
-}
-
-@media (min-width: 768px) {
-  #news-section .news-card.middle-column {
-    margin-top: 2.5rem;
-  }
 }
 </style>

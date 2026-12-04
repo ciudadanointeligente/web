@@ -1,0 +1,50 @@
+---
+import PublicationCard from './PublicationCard.astro';
+
+interface PublicationItem {
+  title: string;
+  image?: string;
+  href: string;
+}
+
+interface Props {
+  title: string;
+  subtitle: string;
+  ctaLabel: string;
+  ctaHref: string;
+  downloadLabel: string;
+  publications: PublicationItem[];
+}
+
+const { title, subtitle, ctaLabel, ctaHref, downloadLabel, publications } = Astro.props;
+---
+
+<section id="publicaciones" class="bg-bg-default py-16 md:py-24">
+  <div class="mx-auto max-w-[1280px] px-6">
+    <div class="mx-auto w-fit max-w-full text-center">
+      <h2 class="font-sans text-[2rem] font-black leading-[0.95] tracking-tight text-primary sm:text-[2.8rem] md:text-[5rem]">
+        {title}
+      </h2>
+      <span aria-hidden="true" class="relative mt-3 block h-[3px] w-full bg-primary">
+        <span class="absolute -right-1.5 -top-[5px] h-[13px] w-[13px] rounded-full bg-primary"></span>
+      </span>
+    </div>
+    <p class="mt-6 text-center font-sans text-[1.15rem] font-bold leading-tight text-primary sm:text-[1.4rem] md:text-[1.9rem]">
+      {subtitle}
+    </p>
+    <div class="mt-6 text-center">
+      <a
+        href={ctaHref}
+        class="inline-flex items-center justify-center rounded-full bg-primary px-6 py-2 font-sans text-[0.75rem] font-bold uppercase tracking-[0.08em] text-text-inverse no-underline transition-colors duration-fast hover:bg-accent-magenta focus-visible:outline-primary"
+      >
+        {ctaLabel}
+      </a>
+    </div>
+
+    <div class="mx-auto mt-12 grid max-w-[1200px] items-stretch gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      {publications.map((publication) => (
+        <PublicationCard {...publication} downloadLabel={downloadLabel} />
+      ))}
+    </div>
+  </div>
+</section>

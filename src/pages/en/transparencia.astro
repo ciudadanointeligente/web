@@ -141,10 +141,10 @@ const documentos = (await getCollection('documentos')).sort(
     <section class="relative py-10 md:py-20">
       <div class="max-w-350 mx-auto px-6 relative">
         <h2 class="font-sans font-black text-h2 md:text-h1 text-text-primary uppercase tracking-wide text-center mb-6 md:mb-10">
-          Who supports our work
+          Who have supported our work
         </h2>
 
-        <div class="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-2 gap-x-10 gap-y-10 items-center">
+        <div class="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 gap-x-10 gap-y-10 items-center">
           {[
           { name: 'Unión Europea', file: 'logo-ue.webp' },
           { name: 'Packard Foundation', file: 'logo-packard.webp' },
@@ -173,7 +173,7 @@ const documentos = (await getCollection('documentos')).sort(
     </section>
 
     <!-- Newsletter -->
-    <Newsletter decorated />
+    <Newsletter />
   </main>
 
   <Footer />

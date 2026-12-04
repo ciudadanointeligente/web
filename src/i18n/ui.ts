@@ -11,8 +11,9 @@ export const ui = {
   es: {
     // Navegación
     'nav.home': 'Inicio',
-    'nav.about': 'Nosotros',
-    'nav.news': 'Novedades',
+    'nav.about': 'Sobre nosotros',
+    'nav.news': 'Actualidad',
+    'nav.publications': 'Publicaciones',
     'nav.projects': 'Proyectos',
     'nav.contact': 'Contacto',
     'nav.transparency': 'Transparencia',
@@ -36,8 +37,9 @@ export const ui = {
   en: {
     // Navigation
     'nav.home': 'Home',
-    'nav.about': 'About',
+    'nav.about': 'About us',
     'nav.news': 'News',
+    'nav.publications': 'Publications',
     'nav.projects': 'Projects',
     'nav.contact': 'Contact',
     'nav.transparency': 'Transparency',
