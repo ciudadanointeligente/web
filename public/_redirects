@@ -1,2 +1,4 @@
 /keystatic/*  /.netlify/functions/ssr 200
 /api/keystatic/*  /.netlify/functions/ssr 200
+/novedades  /actualidad  301
+/en/novedades  /en/actualidad  301
