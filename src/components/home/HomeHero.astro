@@ -1,0 +1,27 @@
+---
+interface Props {
+  kicker: string;
+  title: string;
+  tailBefore: string;
+  accent: string;
+  tailAfter?: string;
+}
+
+const { kicker, title, tailBefore, accent, tailAfter = '' } = Astro.props;
+---
+
+<section class="relative overflow-hidden bg-primary text-text-inverse">
+  <div class="mx-auto max-w-[1240px] px-6 pt-16 pb-24 text-center sm:pt-20 md:pb-32 lg:pt-[145px] lg:pb-[150px]">
+    <h1 class="font-sans font-black tracking-[-0.03em]">
+      <span class="block text-[clamp(1.45rem,2.9vw,2.5rem)] font-bold leading-[1.1]">
+        {kicker}
+      </span>
+      <span class="mt-2 block text-[clamp(2.4rem,12.6vw,12rem)] uppercase leading-[0.82]">
+        {title}
+      </span>
+      <span class="mt-4 block text-[clamp(1.45rem,2.9vw,2.5rem)] font-bold leading-[1.1]">
+        {tailBefore}<span class="text-accent-green">{accent}</span>{tailAfter}
+      </span>
+    </h1>
+  </div>
+</section>

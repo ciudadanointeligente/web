@@ -6,158 +6,139 @@ const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
 const translatePath = useTranslatedPath(lang);
 
-const leftNavItems = [
+const navItems = [
   { label: t('nav.home'), href: translatePath('/') },
   { label: t('nav.about'), href: translatePath('/nosotros') },
-  { label: t('nav.news'), href: translatePath('/novedades') },
-];
-
-const rightNavItems = [
   { label: t('nav.projects'), href: translatePath('/proyectos') },
-  { label: t('nav.contact'), href: translatePath('/contacto') },
+  { label: t('nav.publications'), href: `${translatePath('/novedades')}#publicaciones-section` },
+  { label: t('nav.news'), href: translatePath('/novedades') },
   { label: t('nav.transparency'), href: translatePath('/transparencia') },
+  { label: t('nav.contact'), href: translatePath('/contacto') },
 ];
 
-const currentPath = Astro.url.pathname;
+const currentPath = Astro.url.pathname.replace(/\/+$/, '') || '/';
+
+const isActive = (href: string) => {
+  if (href.includes('#')) return false;
+  const path = href.replace(/\/+$/, '') || '/';
+  if (path === '/') return currentPath === '/' || currentPath === '/en';
+  return currentPath === path || currentPath.startsWith(`${path}/`);
+};
 ---
 
-<header x-data="{ open: false }" class="relative z-50">
-  <!-- Barra azul superior -->
-  <div class="bg-primary text-text-inverse min-h-6 h-auto">
-    <div class="max-w-350 mx-auto px-6 py-1 flex flex-wrap items-center justify-between gap-2">
-      <span class="font-sans text-xs md:text-body leading-tight md:leading-7 font-normal tracking-wide">
-        En América Latina y el Caribe
-      </span>
-      <LanguagePicker />
-    </div>
-  </div>
-
-  <!-- Navbar principal -->
-  <nav class="bg-white h-24 rounded-bl-lg rounded-br-lg shadow-blue">
-    <div class="max-w-350 mx-auto px-6 flex items-center justify-between h-full">
-      <!-- Left menu (desktop) -->
-      <ul class="hidden lg:flex items-center gap-1 list-none m-0 p-0 flex-1">
-        {
-          leftNavItems.map((item) => {
-            const isActive = currentPath === item.href || (item.href !== '/' && currentPath.startsWith(item.href));
-            return (
-              <li>
-                <a
-                  href={item.href}
-                  class={`
-                    font-sans text-small md:text-body font-medium no-underline px-3 py-1.5 rounded-none
-                    transition-colors duration-fast
-                    ${isActive
-                      ? 'bg-accent-magenta text-text-inverse'
-                      : 'text-text-primary hover:bg-secondary'
-                    }
-                  `}
-                >
-                  {item.label}
-                </a>
-              </li>
-            );
-          })
-        }
-      </ul>
-
-      <!-- Logo centrado -->
-      <a href={translatePath('/')} class="no-underline shrink-0 lg:absolute lg:left-1/2 lg:-translate-x-1/2 inline-block" aria-label={`Ciudadanía Inteligente - ${t('nav.home')}`}>
-        <img
-          src="/img/logo-ciudadania.svg"
-          alt="Ciudadanía Inteligente"
-          width="134"
-          height="38"
-          class="w-35 h-auto"
-        />
+<header x-data="{ open: false }" class="relative z-50 bg-primary text-text-inverse">
+  <div class="relative mx-auto max-w-[1440px] px-4 pb-4 pt-6 sm:px-6 md:px-10 lg:px-14 xl:pb-4 xl:pt-[44px]">
+    <div class="flex items-center justify-between gap-3 sm:gap-6 xl:items-end">
+      <!-- Logo / wordmark -->
+      <a
+        href={translatePath('/')}
+        class="shrink-0 no-underline focus-visible:outline-white"
+        aria-label={`Ciudadanía Inteligente - ${t('nav.home')}`}
+      >
+        <span class="block font-mono text-[1.2rem] font-bold leading-[1.15] tracking-[-0.02em] md:text-[1.35rem] xl:text-[1.55rem]">
+          Ciudadanía_
+        </span>
+        <span class="block font-mono text-[1.2rem] font-bold leading-[1.15] tracking-[-0.02em] md:text-[1.35rem] xl:text-[1.55rem]">
+          Inteligente
+        </span>
       </a>
 
-      <!-- Right menu (desktop) -->
-      <ul class="hidden lg:flex items-center gap-1 list-none m-0 p-0 flex-1 justify-end">
-        {
-          rightNavItems.map((item) => {
-            const isActive = currentPath === item.href || (item.href !== '/' && currentPath.startsWith(item.href));
-            return (
+      <!-- Language picker (desktop) -->
+      <div class="hidden xl:absolute xl:right-14 xl:top-9 xl:block">
+        <LanguagePicker />
+      </div>
+
+      <!-- Desktop navigation -->
+      <nav aria-label="Navegación principal" class="hidden flex-1 xl:block xl:pr-20">
+        <ul class="m-0 flex list-none items-center justify-end gap-6 p-0 lg:gap-7">
+          {
+            navItems.map((item) => (
               <li>
                 <a
                   href={item.href}
-                  class={`
-                    font-sans text-small md:text-body font-medium no-underline px-3 py-1.5 rounded-none
-                    transition-colors duration-fast
-                    ${isActive
-                      ? 'bg-accent-magenta text-text-inverse'
-                      : 'text-text-primary hover:bg-secondary'
-                    }
-                  `}
+                  aria-current={isActive(item.href) ? 'page' : undefined}
+                  class:list={[
+                    'font-sans text-[0.95rem] leading-none no-underline transition-opacity duration-fast hover:opacity-70 focus-visible:outline-white',
+                    isActive(item.href)
+                      ? 'font-bold underline decoration-2 underline-offset-8'
+                      : 'font-normal',
+                  ]}
                 >
                   {item.label}
                 </a>
               </li>
-            );
-          })
-        }
-      </ul>
+            ))
+          }
+        </ul>
+      </nav>
 
-      <!-- Mobile hamburger -->
-      <button
-        type="button"
-        class="lg:hidden flex flex-col gap-1.5 p-2 bg-transparent border-none cursor-pointer ml-auto"
-        @click="open = !open"
-        aria-label="Toggle menu"
-        :aria-expanded="open"
-      >
-        <span
-          class="block w-6 h-0.5 bg-text-primary transition-transform duration-base origin-center"
-          :class="open ? 'rotate-45 translate-y-2' : ''"
-        ></span>
-        <span
-          class="block w-6 h-0.5 bg-text-primary transition-opacity duration-base"
-          :class="open ? 'opacity-0' : ''"
-        ></span>
-        <span
-          class="block w-6 h-0.5 bg-text-primary transition-transform duration-base origin-center"
-          :class="open ? '-rotate-45 -translate-y-2' : ''"
-        ></span>
-      </button>
+      <!-- Mobile controls -->
+      <div class="flex items-center gap-3 xl:hidden">
+        <LanguagePicker />
+        <button
+          type="button"
+          class="flex flex-col gap-1.5 border-none bg-transparent p-2 text-text-inverse cursor-pointer"
+          @click="open = !open"
+          :aria-label="open ? 'Cerrar menú' : 'Abrir menú'"
+          aria-controls="mobile-menu"
+          :aria-expanded="open"
+        >
+          <span
+            class="block h-0.5 w-6 bg-current transition-transform duration-base origin-center"
+            :class="open ? 'rotate-45 translate-y-2' : ''"
+          ></span>
+          <span
+            class="block h-0.5 w-6 bg-current transition-opacity duration-base"
+            :class="open ? 'opacity-0' : ''"
+          ></span>
+          <span
+            class="block h-0.5 w-6 bg-current transition-transform duration-base origin-center"
+            :class="open ? '-rotate-45 -translate-y-2' : ''"
+          ></span>
+        </button>
+      </div>
     </div>
 
-    <!-- Mobile Menu -->
-    <div
-      x-show="open"
-      x-transition:enter="transition ease-out duration-200"
-      x-transition:enter-start="opacity-0 -translate-y-2"
-      x-transition:enter-end="opacity-100 translate-y-0"
-      x-transition:leave="transition ease-in duration-150"
-      x-transition:leave-start="opacity-100 translate-y-0"
-      x-transition:leave-end="opacity-0 -translate-y-2"
-      class="lg:hidden border-t border-secondary/20 bg-bg-default px-6 pb-4"
-      style="display: none;"
+    <!-- Decorative line under the desktop navigation -->
+    <span
+      aria-hidden="true"
+      class="pointer-events-none absolute bottom-0 left-[37%] right-0 hidden h-px bg-neutral-white/90 xl:block"
     >
-      <ul class="flex flex-col gap-1 list-none m-0 p-0 py-2">
-        {
-          [...leftNavItems, ...rightNavItems].map((item) => {
-            const isActive = currentPath === item.href || (item.href !== '/' && currentPath.startsWith(item.href));
-            return (
-              <li>
-                <a
-                  href={item.href}
-                  @click="open = false"
-                  class={`
-                    block font-sans text-body font-medium no-underline px-3 py-2 rounded-none
-                    transition-colors duration-fast
-                    ${isActive
-                      ? 'bg-accent-magenta text-text-inverse'
-                      : 'text-text-primary hover:bg-secondary'
-                    }
-                  `}
-                >
-                  {item.label}
-                </a>
-              </li>
-            );
-          })
-        }
-      </ul>
-    </div>
-  </nav>
+      <span class="absolute -left-[3px] -top-[3px] h-[7px] w-[7px] rounded-full bg-neutral-white"></span>
+    </span>
+  </div>
+
+  <!-- Mobile menu -->
+  <div
+    id="mobile-menu"
+    x-show="open"
+    x-transition:enter="transition ease-out duration-200"
+    x-transition:enter-start="opacity-0 -translate-y-2"
+    x-transition:enter-end="opacity-100 translate-y-0"
+    x-transition:leave="transition ease-in duration-150"
+    x-transition:leave-start="opacity-100 translate-y-0"
+    x-transition:leave-end="opacity-0 -translate-y-2"
+    class="border-t border-neutral-white/20 bg-primary px-4 pb-6 sm:px-6 md:px-10 xl:hidden"
+    style="display: none;"
+  >
+    <ul class="m-0 flex list-none flex-col gap-1 p-0 py-4">
+      {
+        navItems.map((item) => (
+          <li>
+            <a
+              href={item.href}
+              @click="open = false"
+              aria-current={isActive(item.href) ? 'page' : undefined}
+              class:list={[
+                'block font-sans text-body no-underline px-2 py-2 transition-opacity duration-fast hover:opacity-70 focus-visible:outline-white',
+                isActive(item.href) ? 'font-bold underline decoration-2 underline-offset-4' : 'font-normal',
+              ]}
+            >
+              {item.label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
 </header>

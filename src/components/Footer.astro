@@ -13,14 +13,14 @@ const socialLinks = [
 ---
 
 <footer class="bg-neutral-black text-text-inverse">
-  <div class="max-w-350 mx-auto px-6 py-6 text-center">
+  <div class="max-w-[1200px] mx-auto px-6 py-6 md:py-8 text-center">
     <!-- Brand -->
-    <h2 class="font-mono font-bold text-h5 text-text-inverse tracking-wide mb-8">
+    <h2 class="font-mono font-bold text-[1.35rem] md:text-[1.9rem] text-text-inverse tracking-tight mb-6">
       Ciudadanía_Inteligente
     </h2>
 
     <!-- Social Icons -->
-    <div class="flex flex-wrap items-center justify-center gap-4 mb-8">
+    <div class="flex flex-wrap items-center justify-center gap-4 mb-5">
       {
         socialLinks.map((social) => (
           <a
@@ -69,7 +69,7 @@ const socialLinks = [
     </div>
 
     <!-- Logo Fundación Lealtad Chile -->
-    <div class="mb-6 flex justify-center">
+    <div class="mb-4 flex justify-center">
       <a href="https://fundacionlealtadchile.org" class="inline-block no-underline hover:opacity-80 transition-opacity duration-fast" aria-label="Fundación Lealtad Chile" target="_blank" rel="noopener noreferrer">
         <img
           src="/img/logo-lealtad-chile.webp"
@@ -83,8 +83,10 @@ const socialLinks = [
     </div>
 
     <!-- Copyright -->
-    <p class="font-sans text-caption text-text-inverse/50">
-      Ciudadanía Inteligente 2009 - {currentYear}. Todos los derechos reservados
-    </p>
+    <div class="mt-6 border-t border-neutral-white/70 pt-4">
+      <p class="font-sans text-caption text-text-inverse/60">
+        Ciudadanía Inteligente 2009 - {currentYear}. Todos los derechos reservados
+      </p>
+    </div>
   </div>
 </footer>

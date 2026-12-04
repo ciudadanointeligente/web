@@ -3,65 +3,111 @@ import { getLangFromUrl, useTranslations } from '../i18n/utils';
 
 interface Props {
   decorated?: boolean;
+  centered?: boolean;
 }
 
-const { decorated = false } = Astro.props;
+const { decorated = false, centered = false } = Astro.props;
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
 ---
 
-<section class="bg-primary text-text-inverse relative overflow-hidden mt-24 md:mt-32">
-  {
-    decorated && (
-      <>
-        <!-- Trama de código con fade hacia la derecha -->
+{
+  centered ? (
+    <section class="bg-primary text-text-inverse">
+      <div class="mx-auto max-w-[900px] px-6 py-8 text-center md:py-10">
+        <h2 class="font-sans text-[1.45rem] font-bold leading-tight md:text-[2rem]">
+          {t('newsletter.title')}
+        </h2>
+        <form
+          class="mt-6 flex flex-col items-center gap-5"
+          action="//ciudadanointeligente.us5.list-manage.com/subscribe/post?u=73951bb4ca8d05cfc6a608807&id=b77280e172"
+          method="post"
+          id="mc-embedded-subscribe-form"
+          name="mc-embedded-subscribe-form"
+          target="_blank"
+          novalidate=""
+        >
+          <input
+            type="email"
+            placeholder={t('newsletter.placeholder')}
+            required=""
+            value=""
+            name="EMAIL"
+            id="mce-EMAIL"
+            aria-required="true"
+            class="h-14 w-full max-w-[840px] rounded-[8px] border-none bg-neutral-white px-5 font-sans text-body text-text-body placeholder:text-neutral-dark/50 focus:outline-none focus:ring-2 focus:ring-accent-green"
+          />
+          <button
+            type="submit"
+            value={t('newsletter.button')}
+            name="subscribe"
+            id="mc-embedded-subscribe"
+            class="rounded-full border-none bg-neutral-white px-10 py-3 font-sans text-[0.85rem] font-bold uppercase tracking-[0.06em] text-primary cursor-pointer transition-colors duration-fast hover:bg-accent-green focus-visible:outline-white"
+          >
+            {t('newsletter.button')}
+          </button>
+        </form>
+      </div>
+    </section>
+  ) : (
+    <section class="bg-primary text-text-inverse relative overflow-hidden mt-24 md:mt-32">
+      {decorated && (
+        <>
+          <div
+            class="absolute left-0 top-0 h-full w-55 md:w-75 opacity-40 pointer-events-none overflow-hidden"
+            style="-webkit-mask-image: linear-gradient(to right, rgba(0,0,0,1) 0%, rgba(0,0,0,1) 65%, rgba(0,0,0,0) 100%); mask-image: linear-gradient(to right, rgba(0,0,0,1) 0%, rgba(0,0,0,1) 65%, rgba(0,0,0,0) 100%);"
+          >
+            <img src="/img/codigo.png" alt="" aria-hidden="true" class="w-full h-full object-cover" />
+          </div>
+
+          <div class="absolute left-0 bottom-0 w-70 md:w-95 pointer-events-none hidden md:block z-10">
+            <img src="/img/notebook.png" alt="" aria-hidden="true" class="w-full h-auto object-contain" />
+          </div>
+        </>
+      )}
+
+      <div class="max-w-350 mx-auto px-6 py-8 md:py-12 relative z-20">
         <div
-          class="absolute left-0 top-0 h-full w-55 md:w-75 opacity-40 pointer-events-none overflow-hidden"
-          style="-webkit-mask-image: linear-gradient(to right, rgba(0,0,0,1) 0%, rgba(0,0,0,1) 65%, rgba(0,0,0,0) 100%); mask-image: linear-gradient(to right, rgba(0,0,0,1) 0%, rgba(0,0,0,1) 65%, rgba(0,0,0,0) 100%);"
+          class:list={[
+            'mx-auto text-center',
+            { 'max-w-xl': !decorated },
+            { 'max-w-xl md:max-w-2xl md:ml-80 lg:ml-100 md:text-left': decorated },
+          ]}
         >
-          <img
-            src="/img/codigo.png"
-            alt=""
-            aria-hidden="true"
-            class="w-full h-full object-cover"
-          />
+          <h2 class="font-sans font-bold text-h4 md:text-h3 leading-headings mb-6">
+            {t('newsletter.title')}
+          </h2>
+          <form
+            class="flex flex-col sm:flex-row gap-3"
+            action="//ciudadanointeligente.us5.list-manage.com/subscribe/post?u=73951bb4ca8d05cfc6a608807&id=b77280e172"
+            method="post"
+            id="mc-embedded-subscribe-form"
+            name="mc-embedded-subscribe-form"
+            target="_blank"
+            novalidate=""
+          >
+            <input
+              type="email"
+              placeholder={t('newsletter.placeholder')}
+              required=""
+              value=""
+              name="EMAIL"
+              id="mce-EMAIL"
+              aria-required="true"
+              class="flex-1 font-sans text-body font-regular text-text-body bg-neutral-white rounded-pill px-5 py-3 placeholder:text-neutral-dark/50 focus:outline-none focus:ring-2 focus:ring-accent-magenta transition-all duration-fast"
+            />
+            <button
+              type="submit"
+              value={t('newsletter.button')}
+              name="subscribe"
+              id="mc-embedded-subscribe"
+              class="font-sans text-body font-bold text-text-primary bg-neutral-white rounded-pill px-6 py-3 border-none cursor-pointer hover:bg-accent-magenta hover:text-text-inverse transition-all duration-fast"
+            >
+              {t('newsletter.button')}
+            </button>
+          </form>
         </div>
-
-        <!-- Notebook -->
-        <div class="absolute left-0 bottom-0 w-70 md:w-95 pointer-events-none hidden md:block z-10">
-          <img
-            src="/img/notebook.png"
-            alt=""
-            aria-hidden="true"
-            class="w-full h-auto object-contain"
-          />
-        </div>
-      </>
-    )
-  }
-
-  <div class="max-w-350 mx-auto px-6 py-8 md:py-12 relative z-20">
-    <div
-      class:list={[
-        'mx-auto text-center',
-        { 'max-w-xl': !decorated },
-        { 'max-w-xl md:max-w-2xl md:ml-80 lg:ml-100 md:text-left': decorated },
-      ]}
-    >
-      <h2 class="font-sans font-bold text-h4 md:text-h3 leading-headings mb-6">
-        {t('newsletter.title')}
-      </h2>
-      <form class="flex flex-col sm:flex-row gap-3" action="//ciudadanointeligente.us5.list-manage.com/subscribe/post?u=73951bb4ca8d05cfc6a608807&id=b77280e172" method="post" id="mc-embedded-subscribe-form" name="mc-embedded-subscribe-form" target="_blank" novalidate="">
-        <input type="email" placeholder={t('newsletter.placeholder')} required="" value="" name="EMAIL" id="mce-EMAIL" aria-required="true" class="flex-1 font-sans text-body font-regular text-text-body bg-neutral-white rounded-pill px-5 py-3 placeholder:text-neutral-dark/50 focus:outline-none focus:ring-2 focus:ring-accent-magenta transition-all duration-fast"
-        />
-        <button
-          type="submit" value={t('newsletter.button')} name="subscribe" id="mc-embedded-subscribe"
-          class="font-sans text-body font-bold text-text-primary bg-neutral-white rounded-pill px-6 py-3 border-none cursor-pointer hover:bg-accent-magenta hover:text-text-inverse transition-all duration-fast"
-        >
-          {t('newsletter.button')}
-        </button>
-      </form>
-    </div>
-  </div>
-</section>
-
+      </div>
+    </section>
+  )
+}

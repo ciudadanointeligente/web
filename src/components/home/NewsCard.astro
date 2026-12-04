@@ -1,0 +1,47 @@
+---
+interface Props {
+  title: string;
+  image?: string;
+  badge: string;
+  href: string;
+  readMoreLabel: string;
+}
+
+const { title, image, badge, href, readMoreLabel } = Astro.props;
+---
+
+<article class="flex h-full flex-col overflow-hidden rounded-[20px] border border-neutral-white/80 bg-primary">
+  <a
+    href={href}
+    class="block aspect-[4/3] overflow-hidden focus-visible:outline-white"
+    aria-label={title}
+  >
+    {image ? (
+      <img
+        src={image}
+        alt=""
+        class="h-full w-full object-cover transition-transform duration-slow hover:scale-[1.03]"
+        loading="lazy"
+        onerror="this.style.display='none'"
+      />
+    ) : (
+      <span class="flex h-full w-full items-center justify-center bg-primary text-white/40 text-small">
+        Imagen
+      </span>
+    )}
+  </a>
+  <div class="flex flex-1 flex-col p-5">
+    <span class="inline-block w-fit bg-accent-magenta px-2.5 py-1 font-sans text-[0.68rem] font-bold uppercase tracking-[0.08em] text-neutral-white">
+      {badge}
+    </span>
+    <h3 class="mt-4 font-sans text-[1.1rem] font-bold uppercase leading-[1.25] text-neutral-white">
+      {title}
+    </h3>
+    <a
+      href={href}
+      class="mt-auto inline-block pt-6 font-sans text-[0.78rem] font-bold uppercase tracking-[0.08em] text-accent-green underline underline-offset-4 transition-colors duration-fast hover:text-neutral-white focus-visible:outline-white"
+    >
+      {readMoreLabel}
+    </a>
+  </div>
+</article>
